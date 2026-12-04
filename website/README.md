@@ -15,9 +15,7 @@ The deployable static output is in `website/dist/`. The editable copy lives in `
 
 ## Publication settings
 
-The default build shows “App Store’da Yakında” and describes the planned plans. Set `APP_STORE_URL` to the verified public App Store listing after it opens. Set `MONETIZATION_LIVE=true` when Pro is available to public users. This setting requires the public listing URL. The Türkiye prices are independent of the user’s language selection.
-
-The read-aloud section defaults to its preparation message. Set `SPEECH_VERIFIED=true` only after the release candidate confirms language selection, speed controls, and resuming playback. It does not change the App Store availability message.
+The build uses the public App Store URL in `scripts/build.mjs` for every download button. Current Pro and File Basket copy comes from the same Turkish and English translation file. The displayed Türkiye prices apply to that storefront in both website languages.
 
 `Caddyfile.example` is a reference for the two **website** domains. Before a separately approved release, compare it to the actual host configuration. In particular, remove any homepage fallback for unknown paths so they return HTTP 404. Verify the apex redirect, localized paths, security headers and support delivery. Confirm that the privacy text, dates, app consent versions and App Store privacy answers match the release. Confirm the live data and support retention settings before making specific time commitments.
 

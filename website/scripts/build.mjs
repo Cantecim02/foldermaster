@@ -6,29 +6,14 @@ import { fileURLToPath } from "node:url";
 const sourceDir = fileURLToPath(new URL("..", import.meta.url));
 const outputDir = path.join(sourceDir, "dist");
 const siteUrl = "https://editioapp.com";
+const appStoreUrl = "https://apps.apple.com/tr/app/editio-file-pdf-converter/id6790405876";
 const languages = ["tr", "en"];
 const pages = { home: "/", privacy: "/privacy/", terms: "/terms/", support: "/support/" };
-
-const monetizationLive = boolEnv("MONETIZATION_LIVE");
-const speechVerified = boolEnv("SPEECH_VERIFIED");
-const appStoreUrl = process.env.APP_STORE_URL ?? "";
-if (appStoreUrl && !/^https:\/\/apps\.apple\.com\/(?:[a-z]{2}\/)?app\/(?:[a-z0-9-]+\/)?id\d+\/?$/i.test(appStoreUrl)) {
-  throw new Error("APP_STORE_URL must be the public HTTPS App Store product page.");
-}
-if (monetizationLive && !appStoreUrl) {
-  throw new Error("MONETIZATION_LIVE requires the public APP_STORE_URL.");
-}
 
 const translationSource = await readFile(path.join(sourceDir, "assets/js/translations.js"), "utf8");
 const translationContext = { window: {} };
 vm.runInNewContext(translationSource, translationContext);
 const translations = translationContext.window.EDITIO_TRANSLATIONS;
-
-function boolEnv(name) {
-  const value = process.env[name] ?? "false";
-  if (!/^(true|false)$/.test(value)) throw new Error(`${name} must be true or false.`);
-  return value === "true";
-}
 
 function routeFor(route, language) {
   return language === "en" ? `/en${route}` : route;
@@ -49,12 +34,6 @@ function copy(language, key) {
   return escapeHtml(value);
 }
 
-function chooseBlock(source, group, kept, removed) {
-  return source
-    .replace(new RegExp(`^ *<!-- ${group}_${removed}_START -->[\\s\\S]*?<!-- ${group}_${removed}_END -->\\n?`, "gm"), "")
-    .replace(new RegExp(`^ *<!-- ${group}_${kept}_(?:START|END) -->\\n?`, "gm"), "");
-}
-
 function rewriteLink(value, route, language) {
   if (value.startsWith("#") || /^[a-z]+:/i.test(value)) return value;
   const url = new URL(value, siteUrl + route);
@@ -66,12 +45,8 @@ function rewriteLink(value, route, language) {
 
 function renderPage(source, page, route, language) {
   const localizedRoute = routeFor(route, language);
-  let html = chooseBlock(source, "MONETIZATION", monetizationLive ? "LIVE" : "SOON", monetizationLive ? "SOON" : "LIVE");
-  html = chooseBlock(html, "SPEECH", speechVerified ? "VERIFIED" : "PENDING", speechVerified ? "PENDING" : "VERIFIED");
-  html = chooseBlock(html, "STORE", appStoreUrl ? "LIVE" : "SOON", appStoreUrl ? "SOON" : "LIVE");
-  if (/<!-- (?:MONETIZATION|SPEECH|STORE)_/.test(html)) throw new Error("Unresolved content gate");
-
-  html = html
+  let html = source
+    .replaceAll('href="{{APP_STORE_URL}}"', `href="${escapeHtml(appStoreUrl)}"`)
     .replace('<html lang="tr">', `<html lang="${language}">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${copy(language, `meta.${page}.title`)}</title>`)
     .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g,
@@ -97,10 +72,6 @@ function renderPage(source, page, route, language) {
   });
 
   html = html
-    .replace(/<a (class="[^"]+") href="[^"]*" aria-disabled="true" data-app-store-link>[^<]*<\/a>/g,
-      (_tag, classAttribute) => appStoreUrl
-        ? `<a ${classAttribute} href="${escapeHtml(appStoreUrl)}">${copy(language, "common.appStore")}</a>`
-        : `<span ${classAttribute} aria-disabled="true">${copy(language, "common.appStoreSoon")}</span>`)
     .replace(/(<[\w-]+\b[^>]*?) data-i18n-(aria|alt)="([^"]+)"([^>]*>)/g, (_tag, before, type, key, after) => {
       const attribute = type === "aria" ? "aria-label" : "alt";
       return (before + after).replace(new RegExp(` ${attribute}="[^"]*"`), ` ${attribute}="${copy(language, key)}"`);
@@ -199,4 +170,4 @@ for (const [file, html] of rendered) {
   }
 }
 console.log(`Editio website built and verified: ${outputDir}`);
-console.log(`${rendered.size} localized pages, 2 error pages, MONETIZATION_LIVE=${monetizationLive}, SPEECH_VERIFIED=${speechVerified}.`);
+console.log(`${rendered.size} localized pages and 2 error pages.`);

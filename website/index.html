@@ -77,7 +77,7 @@
           <button type="button" data-language="tr" aria-pressed="true">TR</button>
           <button type="button" data-language="en" aria-pressed="false">EN</button>
         </div>
-        <a class="button button-primary button-compact" href="#app-store" aria-disabled="true" data-app-store-link>App Store'da Yakında</a>
+        <a class="button button-primary button-compact" href="{{APP_STORE_URL}}" data-i18n="common.appStore">App Store’dan İndir</a>
       </nav>
 
       <div class="header-actions">
@@ -85,7 +85,7 @@
           <button type="button" data-language="tr" aria-pressed="true">TR</button>
           <button type="button" data-language="en" aria-pressed="false">EN</button>
         </div>
-        <a class="button button-primary button-compact" href="#app-store" aria-disabled="true" data-app-store-link>App Store'da Yakında</a>
+        <a class="button button-primary button-compact" href="{{APP_STORE_URL}}" data-i18n="common.appStore">App Store’dan İndir</a>
       </div>
     </div>
   </header>
@@ -102,7 +102,7 @@
           <p class="hero-lead" data-i18n="home.heroLead">PDF, görsel, belge ve desteklenen medya dosyalarını iPhone’unuzda dönüştürün, düzenleyin ve paylaşın.</p>
           <p class="hero-note" data-i18n="home.heroNote">Temel araçları kullanmaya başlamak için hesap gerekmez.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#app-store" aria-disabled="true" data-app-store-link>App Store'da Yakında</a>
+            <a class="button button-primary" href="{{APP_STORE_URL}}" data-i18n="common.appStore">App Store’dan İndir</a>
             <a class="button button-secondary" href="#features" data-i18n="common.discover">Özellikleri Keşfet</a>
           </div>
           <div class="hero-facts" aria-label="Editio hakkında kısa bilgiler" data-i18n-aria="home.heroFactsLabel">
@@ -154,7 +154,7 @@
                 <button type="button" data-phone-dot="2" aria-current="false" aria-label="Ayarlar ekranını göster" data-i18n-aria="home.previewThirdLabel"></button>
               </div>
             </div>
-            <p class="preview-caption" data-i18n="home.previewCaption">Editio 1.0 ön izleme ekranları.</p>
+            <p class="preview-caption" data-i18n="home.previewCaption">Editio’nun iPhone ekranları.</p>
             <div class="format-float float-pdf" aria-hidden="true">
               <span class="format-mark">PDF</span>
               <div><strong data-i18n="home.floatPdf">PDF araçları</strong><span data-i18n="home.floatPdfSub">Düzenle ve dönüştür</span></div>
@@ -180,12 +180,7 @@
             <p class="eyebrow" data-i18n="home.featureEyebrow">Tek uygulama, anlaşılır araçlar</p>
             <h2 class="section-title" id="features-title" data-i18n="home.featureTitle">Günlük dosya işlerini daha sade hâle getirin.</h2>
           </div>
-          <!-- MONETIZATION_SOON_START -->
-          <p class="section-lead" data-i18n="home.featurePlannedLead">Pro araçları ve Dosya Basket Editio 1.0 için hazırlanıyor.</p>
-          <!-- MONETIZATION_SOON_END -->
-          <!-- MONETIZATION_LIVE_START -->
-          <p class="section-lead" data-i18n="home.featureLead">Editio'nun araçları, dosya seçme adımından kaydetme ve paylaşmaya kadar aynı tutarlı mobil akışta çalışır.</p>
-          <!-- MONETIZATION_LIVE_END -->
+          <p class="section-lead" data-i18n="home.featureLead">Temel araçları ücretsiz kullanın. Daha fazla dosya aracı için Editio Pro’yu seçin ya da Dosya Basket’ten uygun bir işlem hakkı kazanın.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card"><h3 data-i18n="home.featureOneTitle">Hızlı dosya dönüştürme</h3><p data-i18n="home.featureOneText">Kaynak dosyayı seçin ve uygulamanın o dosya için sunduğu çıktı biçimlerinden birini kullanın.</p></article>
@@ -193,18 +188,8 @@
           <article class="feature-card"><h3 data-i18n="home.featureThreeTitle">Belge tarama ve PDF oluşturma</h3><p data-i18n="home.featureThreeText">Editio 1.0’da iPhone ile hesap açmadan belge tarayın ve sayfaları ücretsiz JPG olarak kaydedin. Editio Pro veya uygun bir Dosya Basket hakkıyla en fazla 10 sayfayı tek PDF’de birleştirin.</p></article>
           <article class="feature-card"><h3 data-i18n="home.featureFourTitle">PDF sıkıştırma</h3><p data-i18n="home.featureFourText">Pro ile sıkıştırma seviyesini seçin, dosya boyutundaki değişimi görün ve sonucu paylaşın.</p></article>
           <article class="feature-card"><h3 data-i18n="home.featureFiveTitle">Kaydetme ve paylaşma</h3><p data-i18n="home.featureFiveText">Hazırlanan çıktıları cihazın yerel paylaşım seçenekleriyle Dosyalar'a, mesajlara veya uyumlu uygulamalara aktarın.</p></article>
-          <!-- MONETIZATION_SOON_START -->
-          <article class="feature-card"><h3 data-i18n="home.featureSixTitle">Dosya Basket</h3><p data-i18n="home.featureSixPlannedText">Dosya Basket ödülleri henüz kullanıma açılmadı. Açıldığında isabetler uygun bir araç için işlem hakkı kazandıracak.</p></article>
-          <!-- MONETIZATION_SOON_END -->
-          <!-- MONETIZATION_LIVE_START -->
-          <article class="feature-card"><h3 data-i18n="home.featureSixTitle">Dosya Basket</h3><p data-i18n="home.featureSixText">Editio hesabıyla atış yapın. Biriken isabetler, desteklenen tek bir işlem için hak kazandırır.</p></article>
-          <!-- MONETIZATION_LIVE_END -->
-          <!-- SPEECH_PENDING_START -->
-          <article class="feature-card"><h3 data-i18n="home.readingTitle">Sesli okuma</h3><p data-i18n="home.readingPendingText">Belgenin okuma dili ve oynatma hızı ayarları yayın adayı için hazırlanıyor.</p></article>
-          <!-- SPEECH_PENDING_END -->
-          <!-- SPEECH_VERIFIED_START -->
-          <article class="feature-card"><h3 data-i18n="home.readingTitle">Sesli okuma</h3><p data-i18n="home.readingText">Metni çıkarılabilen belgeleri iPhone’da dinleyin. Belgenin dilini arayüz dilinden bağımsız seçin, oynatma hızını değiştirin ve duraklattığınız yerden devam edin.</p></article>
-          <!-- SPEECH_VERIFIED_END -->
+          <article class="feature-card"><h3 data-i18n="home.featureSixTitle">Dosya Basket</h3><p data-i18n="home.featureSixText">Ücretsiz Editio hesabınızla oynayın. Beş isabet, desteklenen bir işlem için bir hak kazandırır.</p></article>
+          <article class="feature-card"><h3 data-i18n="home.readingTitle">Sesli okuma</h3><p data-i18n="home.readingText">Seçilebilir metin içeren PDF’leri ve metin dosyalarını iPhone’da dinleyin. Okuma dilini ve oynatma hızını seçin, duraklatıp kaldığınız yerden devam edin.</p></article>
         </div>
       </div>
     </section>
@@ -296,12 +281,7 @@
           <div>
             <h2 class="section-title" id="pricing-title" data-i18n="home.pricingTitle">Ücretsiz ve Pro planları</h2>
           </div>
-          <!-- MONETIZATION_SOON_START -->
-          <p class="section-lead" data-i18n="home.pricingPlanned">Bu planlar Editio 1.0 için hazırlanıyor.</p>
-          <!-- MONETIZATION_SOON_END -->
-          <!-- MONETIZATION_LIVE_START -->
-          <p class="section-lead" data-i18n="home.pricingLead">Editio’yu ücretsiz deneyin. Desteklenen dosya araçlarına daha fazla erişim için uygulama içinden Pro’yu seçin.</p>
-          <!-- MONETIZATION_LIVE_END -->
+          <p class="section-lead" data-i18n="home.pricingLead">Editio’yu ücretsiz indirin. Daha fazla dosya aracına erişmek için uygulamanın Pro bölümünde aylık veya yıllık planı seçin.</p>
         </div>
         <div class="pricing-grid">
           <article class="pricing-card">
@@ -312,6 +292,7 @@
               <li data-i18n="home.freePlanFeatureTwo">Bulut işlemlerindeki dosya sınırı işleme ve hesaba göre değişebilir</li>
               <li data-i18n="home.freePlanFeatureThree">ZIP oluşturma, kaydetme ve paylaşma</li>
               <li data-i18n="home.freePlanFeatureFour">Belge tarama ve JPG sayfalarını kaydetme</li>
+              <li data-i18n="home.freePlanFeatureFive">Sesli okuma, Geçmiş ve Çöp Kutusu</li>
             </ul>
             <p class="pricing-note" data-i18n="home.freePlanNote">İlk başarılı temel dönüşüm denemeyi kullanır. Kazandığınız Basket hakları uygun işlemlerde ayrıca kullanılabilir.</p>
           </article>
@@ -327,16 +308,11 @@
               <div><dt data-i18n="home.monthlyPlan">Aylık</dt><dd data-i18n="home.monthlyPrice">99,99 TL</dd></div>
               <div><dt data-i18n="home.yearlyPlan">Yıllık toplam</dt><dd data-i18n="home.yearlyPrice">699,99 TL</dd></div>
             </dl>
-            <p class="pricing-note" data-i18n="home.proPlanNote">Türkiye App Store fiyatlarıdır. Diğer mağazalarda geçerli tutarı App Store bölgeniz belirler. Planlar Apple üzerinden otomatik yenilenir.</p>
+            <p class="pricing-note" data-i18n="home.proPlanNote">Fiyatlar Türkiye App Store için geçerlidir. Diğer ülke ve bölgelerde uygulamada gösterilen yerel App Store fiyatı uygulanır. Planlar Apple üzerinden otomatik yenilenir.</p>
           </article>
         </div>
         <p class="basket-note"><strong data-i18n="home.featureSixTitle">Dosya Basket</strong>
-          <!-- MONETIZATION_SOON_START -->
-          <span data-i18n="home.basketPlannedRules">Ödüller açıldığında Editio hesabıyla 24 saatte en fazla üç atış yapılabilecek. Turlar boyunca biriken beş isabet, uygun bir işlem için bir hak verecek. Hak başarılı işlemde kullanılacak ve toplu dönüşümleri kapsamayacak.</span>
-          <!-- MONETIZATION_SOON_END -->
-          <!-- MONETIZATION_LIVE_START -->
-          <span data-i18n="home.basketRules">Editio hesabıyla oynayın. 24 saatlik bir turda en fazla üç atış yapabilirsiniz. Turlar boyunca biriken beş isabet, tarama sayfalarını tek PDF’de birleştirmek gibi uygun bir işlem için bir hak verir. Hak başarılı işlemden sonra düşer ve toplu dönüşümleri kapsamaz.</span>
-          <!-- MONETIZATION_LIVE_END -->
+          <span data-i18n="home.basketRules">Ücretsiz Editio hesabınızla her 24 saatlik turda en fazla üç atış yapabilirsiniz. Turlar boyunca biriken her beş isabet, tarama sayfalarını tek PDF’de birleştirmek gibi uygun bir işlem için bir hak verir. Hak yalnızca başarılı işlemde kullanılır. Toplu dönüşümler Pro kapsamındadır.</span>
         </p>
       </div>
     </section>
@@ -352,25 +328,15 @@
           <details class="faq-item"><summary data-i18n="home.faqTwoQ">Dosyalar sunucuda kalıcı olarak tutuluyor mu?</summary><div class="faq-answer" data-i18n="home.faqTwoA">Bulut işlemi gerektiğinde dosyanız geçici olarak aktarılır ve sunucu temizliğine tabidir. Bulut işlemi Editio’da kalıcı dosya depolama açmaz.</div></details>
           <details class="faq-item"><summary data-i18n="home.faqThreeQ">Editio hangi dosya türlerini destekliyor?</summary><div class="faq-answer" data-i18n="home.faqThreeA">PDF, UDF, DOCX, TXT, XLSX, CSV, JPG, PNG, WEBP, GIF, TIF/TIFF, ZIP/TAR ve seçili ses/video biçimleri desteklenen akışlar arasındadır. Çıktılar kaynak dosyaya ve araca göre değişir. TAR açma, normal dosya ve klasör içeren arşivleri destekler.</div></details>
           <details class="faq-item"><summary data-i18n="home.faqFourQ">Tarama sayfalarını ve dönüştürülen dosyaları nasıl kaydederim?</summary><div class="faq-answer" data-i18n="home.faqFourA">Taranan sayfalar ekranında kaydetmek istediğiniz sayfanın JPG paylaş seçeneğini kullanın. Dönüştürdüğünüz dosyayı da paylaşabilirsiniz. iOS paylaşım menüsünde Dosyalar’a Kaydet’i seçin.</div></details>
-          <details class="faq-item"><summary data-i18n="home.faqFiveQ">Editio hangi cihazlarda çalışıyor?</summary><div class="faq-answer" data-i18n="home.faqFiveA">Editio iOS için geliştirilmekte ve iPhone deneyimine göre optimize edilmektedir.</div></details>
+          <details class="faq-item"><summary data-i18n="home.faqFiveQ">Editio hangi cihazlarda çalışıyor?</summary><div class="faq-answer" data-i18n="home.faqFiveA">Editio iPhone için tasarlandı ve App Store’da 173 ülke ve bölgede yayında. Cihaz ve iOS gereksinimlerini App Store sayfasında görebilirsiniz.</div></details>
           <details class="faq-item"><summary data-i18n="home.faqSixQ">Büyük dosyalarda ne yapmalıyım?</summary><div class="faq-answer" data-i18n="home.faqSixA">Kararlı bir internet bağlantısı kullanın ve uygulamayı işlem sırasında açık tutun. Yükleme sınırına ulaşırsanız daha küçük bir dosya deneyin veya toplu işlemi bölün.</div></details>
           <details class="faq-item"><summary data-i18n="home.faqSevenQ">Dönüşüm başarısız olursa ne yapmalıyım?</summary><div class="faq-answer" data-i18n="home.faqSevenA">Dosyanın bozuk olmadığını, uzantısıyla gerçek türünün eşleştiğini ve bağlantınızın çalıştığını kontrol edin. Sorun sürerse hata mesajını destek ekibiyle paylaşın; hassas dosyanızı e-postaya eklemeyin.</div></details>
-          <details class="faq-item"><summary data-i18n="home.faqEightQ">Destek ekibine nasıl ulaşabilirim?</summary><div class="faq-answer" data-i18n="home.faqEightA">Destek Merkezi'ndeki yönergeleri inceleyebilir veya yapılandırılmış destek e-posta adresimize yazabilirsiniz.</div></details>
-          <details class="faq-item"><summary data-i18n="home.faqNineQ">Editio Pro aboneliğimi nasıl yönetebilirim?</summary>
-            <!-- MONETIZATION_SOON_START -->
-            <div class="faq-answer" data-i18n="home.faqNineA">Pro satışa açıldığında, satın aldığınız Editio hesabına girin ve Pro bölümünde Satın Alımları Geri Yükle’yi seçin. Plan değişikliği, iptal ve faturalandırma Apple abonelik ayarlarındadır. Editio hesabını silmek aboneliği iptal etmez.</div>
-            <!-- MONETIZATION_SOON_END -->
-            <!-- MONETIZATION_LIVE_START -->
-            <div class="faq-answer" data-i18n="home.faqNineLiveA">Satın aldığınız Editio hesabına girin ve Pro bölümünde Satın Alımları Geri Yükle’yi seçin. Plan değişikliği, iptal ve faturalandırma Apple abonelik ayarlarındadır. Editio hesabını silmek aboneliği iptal etmez.</div>
-            <!-- MONETIZATION_LIVE_END -->
+          <details class="faq-item"><summary data-i18n="home.faqEightQ">Destek ekibine nasıl ulaşabilirim?</summary><div class="faq-answer" data-i18n="home.faqEightA">Yönergeler, destek formu ve e-posta adresi için Destek Merkezi’ni açın.</div></details>
+          <details class="faq-item"><summary data-i18n="home.faqNineQ">Editio Pro’yu nasıl satın alır, geri yükler veya yönetirim?</summary>
+            <div class="faq-answer" data-i18n="home.faqNineA">Editio hesabınızla giriş yapın, Pro bölümünde aylık veya yıllık planı seçin ve ödemeyi App Store’da onaylayın. Mevcut aboneliği geri yüklemek için satın almada kullandığınız Editio ve Apple hesaplarıyla Pro → Satın Alımları Geri Yükle’yi seçin. Plan değişikliği, iptal ve faturalandırma Apple abonelik ayarlarından yönetilir.</div>
             </details>
           <details class="faq-item"><summary data-i18n="home.faqBasketQ">Dosya Basket hakkı nasıl kullanılır?</summary>
-            <!-- MONETIZATION_SOON_START -->
-            <div class="faq-answer" data-i18n="home.basketPlannedRules">Dosya Basket ödülleri açıldığında biriken beş isabet uygun tek bir işlem için hak verecek.</div>
-            <!-- MONETIZATION_SOON_END -->
-            <!-- MONETIZATION_LIVE_START -->
-            <div class="faq-answer" data-i18n="home.basketRules">Editio hesabıyla oynayın. 24 saatlik bir turda en fazla üç atış yapabilirsiniz. Turlar boyunca biriken beş isabet, uygun bir araç için tek işlem hakkı verir. Hak başarılı işlemden sonra düşer ve toplu dönüşümleri kapsamaz.</div>
-            <!-- MONETIZATION_LIVE_END -->
+            <div class="faq-answer" data-i18n="home.basketRules">Ücretsiz Editio hesabınızla her 24 saatlik turda en fazla üç atış yapabilirsiniz. Turlar boyunca biriken her beş isabet, tarama sayfalarını tek PDF’de birleştirmek gibi uygun bir işlem için bir hak verir. Hak yalnızca başarılı işlemde kullanılır. Toplu dönüşümler Pro kapsamındadır.</div>
           </details>
         </div>
       </div>
@@ -379,11 +345,9 @@
     <section class="cta-section" id="app-store" aria-labelledby="cta-title">
       <div class="container cta-layout">
         <div class="cta-copy"><h2 id="cta-title" data-i18n="home.ctaTitle">iPhone için Editio</h2>
-          <!-- STORE_SOON_START -->
-          <p data-i18n="home.ctaText">Editio App Store yayınına hazırlanıyor.</p>
-          <!-- STORE_SOON_END -->
+          <p data-i18n="home.ctaText">Editio, App Store’da 173 ülke ve bölgede yayında.</p>
         </div>
-        <a class="button button-primary" href="#app-store" aria-disabled="true" data-app-store-link>App Store'da Yakında</a>
+        <a class="button button-primary" href="{{APP_STORE_URL}}" data-i18n="common.appStore">App Store’dan İndir</a>
       </div>
     </section>
   </main>
